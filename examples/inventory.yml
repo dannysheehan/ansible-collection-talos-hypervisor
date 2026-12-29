@@ -1,0 +1,18 @@
+---
+- name: Read VM status from a single host
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  tasks:
+    - name: List native VMs
+      ftmon.talos_hypervisor.vm_info:
+        node: "{{ lookup('env', 'TALOS_NODE') }}"
+        talosctl: "{{ lookup('env', 'TALOSCTL') }}"
+        talosconfig: "{{ lookup('env', 'TALOSCONFIG') }}"
+      register: inventory_result
+
+    - name: Show selected fields
+      ansible.builtin.debug:
+        var: inventory_result.vms

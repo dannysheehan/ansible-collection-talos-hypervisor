@@ -1,0 +1,13 @@
+namespace: ftmon
+name: talos_hypervisor
+version: 0.1.0
+readme: README.md
+authors:
+  - Danny Sheehan (@dannysheehan)
+description: Manage native Talos Hypervisor guests from the Ansible controller.
+license:
+  - Apache-2.0
+tags: [talos, virtualization, infrastructure, linux]
+repository: https://github.com/dannysheehan/ansible-collection-talos-hypervisor
+issues: https://github.com/dannysheehan/ansible-collection-talos-hypervisor/issues
+build_ignore: [.github, .gitignore, tests, '*.tar.gz']
